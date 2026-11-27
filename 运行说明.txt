@@ -1,0 +1,22 @@
+第20组｜初中数学题目知识点自动分类（11月27日中期作品）
+
+在 Anaconda Prompt 运行：
+conda activate pythonclass
+cd /d "C:\Users\Xiroe\Desktop\PythonNote\人工智能大作业"
+python app.py
+
+项目已附带本环境训练的模型。输入题干后点“识别知识点”，可以看到每个标签的分数。没有标签达到阈值时，界面提示人工判断。试例：
+求抛物线 y=x²-5x+6 与横轴的交点，并解对应的方程。
+小球高度 h=-t²+7t+10，解方程确定它落地的时刻。
+
+重新生成样题与模型（会更新 data/demo.csv 和 results 中的实验结果）：
+python prepare_demo.py
+python classifier.py train
+python classifier.py predict "袋中有三个白球和两个红球，随机摸出红球的概率是多少？"
+
+本次使用 Python 3.12.16、scikit-learn 1.9.1、pandas 3.1.1，另用 NumPy、joblib、Tkinter。
+prepare_demo.py 提供 56 个自拟模板，每族换数产生 4 道题。data/demo.csv 含 224 条样题，标签由模板指定，未经教师独立标注。train / val / test 分别为 128 / 64 / 32 条，同族题干始终在同一集合。
+classifier.py 实现关键词对照、字级 TF-IDF、逐标签逻辑回归、12 组配置的验证与预测。text_features.py 保存训练和预测共用的规范化函数。
+results/metrics.json 保存各配置和逐标签验证指标。results/validation.csv 中 missed 是标准标签中漏掉的知识点，extra 是额外推荐的知识点。
+现阶段验证集同时用于选择模型与分析错误。测试集尚未评分。下一阶段补充真实标注题，比较分词特征，完成批量导入、人工修改及导出。
+
