@@ -1,0 +1,18 @@
+# Submission allowlist. Course pack, IDE settings and experiments stay local.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/Makefile
+!/predict.py
+!/src/
+!/src/*.py
+!/src/weights.joblib
+!/baseline/
+!/baseline/*.py
+!/tests/
+!/tests/test_*.py
+!/reports/
+!/reports/metrics.json
+!/reports/ablation.md
+!/reports/final_report.pdf
