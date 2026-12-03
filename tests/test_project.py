@@ -81,6 +81,6 @@ class ProjectTests(unittest.TestCase):
                     "\n".join(map(json.dumps, items)), "utf-8"
                 )
             result = run(path, path / "reports", path / "model.joblib")
-            self.assertEqual(len(result["trials"]), 9)
+            self.assertEqual(len(result["trials"]), 60)
             self.assertEqual(result["selected"]["multilabel_n"], 1)
             self.assertTrue((path / "reports/metrics.json").is_file())
